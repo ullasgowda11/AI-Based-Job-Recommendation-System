@@ -1,0 +1,15 @@
+flask
+flask-sqlalchemy
+flask-login
+requests
+pandas
+numpy
+scikit-learn
+scipy
+matplotlib
+spacy
+nltk
+openpyxl
+jupyter
+PyPDF2
+python-docx

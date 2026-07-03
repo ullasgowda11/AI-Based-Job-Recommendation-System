@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register – NexusAI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body class="auth-page">
+    <canvas id="bg-canvas"></canvas>
+    
+    <div class="glass-card auth-card">
+        <div class="auth-header">
+            <a href="/" class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+                <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 4L4 10V22L16 28L28 22V10L16 4Z" stroke="url(#logo_grad)" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M16 12V20M12 16H20" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="logo_grad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#00E5FF"/>
+                            <stop offset="1" stop-color="#00FF41"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                NEXUS<span style="color:var(--neon2)">AI</span>
+            </a>
+            <h1 class="auth-title">Join NexusAI</h1>
+            <p class="auth-sub">Create your account to save your search history</p>
+        </div>
+
+        <div class="error-box" id="err"></div>
+
+        <div class="input-group" style="margin-bottom: 1.2rem;">
+            <label>Full Name</label>
+            <input type="text" id="name" class="input-field" placeholder="Ullas Gowda">
+        </div>
+
+        <div class="input-group" style="margin-bottom: 1.2rem;">
+            <label>Email Address</label>
+            <input type="email" id="email" class="input-field" placeholder="you@example.com">
+        </div>
+
+        <div class="input-group" style="margin-bottom: 2rem;">
+            <label>Password</label>
+            <input type="password" id="password" class="input-field" placeholder="Min. 6 characters">
+        </div>
+
+        <button class="submit-btn" id="btn" onclick="doRegister()">
+            Create Account
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+        </button>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                Already have an account? 
+                <a href="/login" style="color: var(--neon2); text-decoration: none; font-weight: 700;">Sign In →</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        async function doRegister() {
+            const btn = document.getElementById('btn'), err = document.getElementById('err');
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!name || !email || !password) {
+                showError('All fields are required');
+                return;
+            }
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<div class="loader" style="width:20px; height:20px; border-width:2px; margin:0"></div>';
+            
+            try {
+                const r = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+                const d = await r.json();
+                if (d.ok) {
+                    window.location.href = '/';
+                } else {
+                    showError(d.error || 'Registration failed');
+                }
+            } catch (e) {
+                showError('Connection error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Create Account <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>';
+            }
+        }
+    </script>
+</body>
+</html>

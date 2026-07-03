@@ -1,0 +1,60 @@
+# ==========================================
+# Python & Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+bin/
+lib/
+include/
+pip-selfcheck.json
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Flask/Django instance folder and databases
+instance/
+*.db
+*.sqlite
+*.sqlite3
+nexusai.db
+
+# R History
+.Rhistory
+.RData
+
+# ==========================================
+# Large Datasets (GitHub 100MB File Limit)
+# ==========================================
+# These files are ~195MB and will crash git push. Their zipped versions (.zip) will be pushed instead.
+**/survey_results_public.csv
+
+# ==========================================
+# Environment Variables & Secrets (CRITICAL)
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# ==========================================
+# IDE & System Files
+# ==========================================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
